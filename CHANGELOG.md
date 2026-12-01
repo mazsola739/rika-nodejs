@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-01
+
+### Changed
+
+- Back to the tools of 2023: npm, nodemon and ts-node instead of Bun; Jest, ts-jest and supertest instead of `bun:test`; Axios (module 4), csvtojson (module 3) and Express 4 (modules 6–7) again; ESLint and Prettier instead of Biome.
+- Module 7 on PostgreSQL with MikroORM 6, as planned in 2023: entities, a migration, seed data, and a `docker-compose.yml`; the checkout tests run on it in the CI. The SQLite store is gone.
+- The checkout store, service and routes are async, because the database is.
+- The project page is plain HTML, CSS and TypeScript instead of React 19 and Tailwind CSS: the topic is Node.js, the page only shows it.
+
+### Added
+
+- The usual footer of my project pages, with a Contact me window.
+- The MIT License.
+
 ## [2.0.0] - 2026-11-20
 
 ### Added

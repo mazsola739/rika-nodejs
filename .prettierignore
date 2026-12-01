@@ -1,0 +1,7 @@
+dist
+coverage
+package-lock.json
+module-7/migrations
+module-6/data
+module-5/users.json
+module-3/books.csv

@@ -14,14 +14,34 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # The PostgreSQL of module 7: the checkout tests run on it too.
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: node_gmp
+          POSTGRES_PASSWORD: password123
+          POSTGRES_DB: node_gmp
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://node_gmp:password123@localhost:5432/node_gmp
     steps:
       - uses: actions/checkout@v5
-      - uses: oven-sh/setup-bun@v2
-      - run: bun install --frozen-lockfile
-      - run: bun run lint:ci
-      - run: bun run typecheck
-      - run: bun run test
-      - run: bun run build
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx vite build
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

@@ -1,0 +1,31 @@
+.repl-demo__screen {
+	height: 14rem;
+	overflow-y: auto;
+}
+.repl-demo__line {
+	white-space: pre-wrap;
+}
+.repl-demo__form {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.5rem 1rem;
+	border-top: 1px solid var(--term-line);
+}
+.repl-demo__input {
+	flex: 1;
+	min-width: 0;
+	color: var(--term-ink);
+	outline: none;
+}
+.repl-demo__input::placeholder {
+	color: var(--term-muted);
+}
+.repl-demo__enter {
+	color: var(--term-muted);
+	font-size: 0.75rem;
+	line-height: 1rem;
+}
+.repl-demo__enter:hover {
+	color: var(--term-green);
+}

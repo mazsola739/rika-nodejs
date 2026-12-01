@@ -1,0 +1,53 @@
+.monitor-demo__tabs {
+	display: flex;
+	gap: 0.25rem;
+	margin-bottom: 0.75rem;
+}
+.monitor-demo__tab {
+	padding: 0.25rem 0.75rem;
+	border-radius: 0.375rem;
+	color: var(--muted);
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+}
+.monitor-demo__tab:hover {
+	color: var(--accent);
+}
+.monitor-demo__tab--on,
+.monitor-demo__tab--on:hover {
+	background: var(--accent-soft);
+	color: var(--accent);
+	font-weight: 500;
+}
+.monitor-demo__label {
+	display: block;
+	font-size: 0.75rem;
+	line-height: 1rem;
+	color: var(--muted);
+	font-weight: 500;
+	letter-spacing: 0.025em;
+	text-transform: uppercase;
+}
+.monitor-demo__label--gap {
+	margin-top: 0.75rem;
+}
+.monitor-demo__command {
+	max-height: 6rem;
+	margin-top: 0.25rem;
+	padding: 0.5rem;
+	overflow: auto;
+	border-radius: 0.375rem;
+	background: var(--accent-soft);
+	color: var(--ink);
+	font-size: 12px;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+.monitor-demo__output {
+	width: 100%;
+	margin-top: 0.25rem;
+	resize: vertical;
+}
+.monitor-demo__terminal {
+	margin-top: 0.75rem;
+}

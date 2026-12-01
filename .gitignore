@@ -9,7 +9,7 @@ coverage
 # files the modules write when they run
 module-2/activity-monitor.log
 module-3/books.txt
-module-7/data
+module-7/dist
 
 # logs
 *.log

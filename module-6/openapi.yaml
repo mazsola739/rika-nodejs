@@ -23,14 +23,14 @@ paths:
             format: uuid
           required: true
           description: User id (uuid)
-          example: "1ec6b2b6-38f6-493f-ac50-405c71e883ac"
+          example: '1ec6b2b6-38f6-493f-ac50-405c71e883ac'
       responses:
-        "200":
+        '200':
           description: Returns user cart
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CartResponse"
+                $ref: '#/components/schemas/CartResponse'
               example:
                 data:
                   cart:
@@ -44,36 +44,36 @@ paths:
                         count: 2
                   total: 39.98
                 error: null
-        "403":
+        '403':
           description: Forbidden (when authorization header is missing)
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CartResponse"
+                $ref: '#/components/schemas/CartResponse'
               example:
                 data: null
                 error:
                   message: You must be authorized user
-        "401":
+        '401':
           description: Unauthorized (when no user matching authorization header is found)
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CartResponse"
+                $ref: '#/components/schemas/CartResponse'
               example:
                 data: null
                 error:
                   message: User is not authorized
-        "500":
+        '500':
           description: Internal server error
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CartResponse"
+                $ref: '#/components/schemas/CartResponse'
               example:
                 data: null
                 error:
-                  message: "Internal Server error"
+                  message: 'Internal Server error'
     put:
       tags:
         - cart
@@ -86,19 +86,19 @@ paths:
             format: uuid
           required: true
           description: User id (uuid)
-          example: "1ec6b2b6-38f6-493f-ac50-405c71e883ac"
+          example: '1ec6b2b6-38f6-493f-ac50-405c71e883ac'
       requestBody:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UpdateCartRequestBody"
+              $ref: '#/components/schemas/UpdateCartRequestBody'
       responses:
-        "200":
+        '200':
           description: Cart can be updated in the following ways - 1) products can be added 2) products can be dropped 3) amount of product might have changed. Request body to be provided contains a snapshot of cart after changes.
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CartResponse"
+                $ref: '#/components/schemas/CartResponse'
               example:
                 data:
                   cart:
@@ -112,56 +112,56 @@ paths:
                         count: 2
                   total: 39.98
                 error: null
-        "400":
+        '400':
           description: Bad request
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CartResponse"
+                $ref: '#/components/schemas/CartResponse'
               example:
                 data: null
                 error:
                   message: Products are not valid
-        "403":
+        '403':
           description: Forbidden (when authorization header is missing)
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CartResponse"
+                $ref: '#/components/schemas/CartResponse'
               example:
                 data: null
                 error:
                   message: You must be authorized user
-        "401":
+        '401':
           description: Unauthorized (when no user matching authorization header is found)
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CartResponse"
+                $ref: '#/components/schemas/CartResponse'
               example:
                 data: null
                 error:
                   message: User is not authorized
-        "404":
+        '404':
           description: Not Found
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CartResponse"
+                $ref: '#/components/schemas/CartResponse'
               example:
                 data: null
                 error:
                   message: Cart was not found
-        "500":
+        '500':
           description: Internal server error
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CartResponse"
+                $ref: '#/components/schemas/CartResponse'
               example:
                 data: null
                 error:
-                  message: "Internal Server error"
+                  message: 'Internal Server error'
     delete:
       tags:
         - cart
@@ -174,48 +174,48 @@ paths:
             format: uuid
           required: true
           description: User id (uuid)
-          example: "1ec6b2b6-38f6-493f-ac50-405c71e883ac"
+          example: '1ec6b2b6-38f6-493f-ac50-405c71e883ac'
       responses:
-        "200":
+        '200':
           description: Returns success = true if cart was successfully emptied
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/EmptySuccessResponse"
+                $ref: '#/components/schemas/EmptySuccessResponse'
               example:
                 data:
                   success: true
                 error: null
-        "403":
+        '403':
           description: Forbidden (when authorization header is missing)
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CartResponse"
+                $ref: '#/components/schemas/CartResponse'
               example:
                 data: null
                 error:
                   message: You must be authorized user
-        "401":
+        '401':
           description: Unauthorized (when no user matching authorization header is found)
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CartResponse"
+                $ref: '#/components/schemas/CartResponse'
               example:
                 data: null
                 error:
                   message: User is not authorized
-        "500":
+        '500':
           description: Internal server error
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CartResponse"
+                $ref: '#/components/schemas/CartResponse'
               example:
                 data: null
                 error:
-                  message: "Internal Server error"
+                  message: 'Internal Server error'
   /api/profile/cart/checkout:
     post:
       tags:
@@ -229,14 +229,14 @@ paths:
             format: uuid
           required: true
           description: User id (uuid)
-          example: "1ec6b2b6-38f6-493f-ac50-405c71e883ac"
+          example: '1ec6b2b6-38f6-493f-ac50-405c71e883ac'
       responses:
-        "200":
+        '200':
           description: Successful operation
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CheckoutResponse"
+                $ref: '#/components/schemas/CheckoutResponse'
               example:
                 data:
                   order:
@@ -263,50 +263,50 @@ paths:
                     delivery:
                       type: post
                       address: London
-                    comments: ""
+                    comments: ''
                     status: created
                     total: 89.93
                 error: null
-        "403":
+        '403':
           description: Forbidden (when authorization header is missing)
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CartResponse"
+                $ref: '#/components/schemas/CartResponse'
               example:
                 data: null
                 error:
                   message: You must be authorized user
-        "401":
+        '401':
           description: Unauthorized (when no user matching authorization header is found)
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CartResponse"
+                $ref: '#/components/schemas/CartResponse'
               example:
                 data: null
                 error:
                   message: User is not authorized
-        "400":
+        '400':
           description: Bad request
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CartResponse"
+                $ref: '#/components/schemas/CartResponse'
               example:
                 data: null
                 error:
                   message: Cart is empty
-        "500":
+        '500':
           description: Internal server error
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CartResponse"
+                $ref: '#/components/schemas/CartResponse'
               example:
                 data: null
                 error:
-                  message: "Internal Server error"
+                  message: 'Internal Server error'
   /api/products:
     get:
       tags:
@@ -320,16 +320,16 @@ paths:
             format: uuid
           required: true
           description: User id (uuid)
-          example: "fd258b95-848c-4ed0-82b8-ec68b32adc6b"
+          example: 'fd258b95-848c-4ed0-82b8-ec68b32adc6b'
       responses:
-        "200":
+        '200':
           description: Returns a list of all products available
           content:
             application/json:
               schema:
                 type: array
                 items:
-                  $ref: "#/components/schemas/ProductsResponse"
+                  $ref: '#/components/schemas/ProductsResponse'
               example:
                 data:
                   - id: 5c293ad0-19d0-41ee-baa3-4c648f9f7697
@@ -341,36 +341,36 @@ paths:
                     description: If you're looking for something a little scarier, this Coffin Skeleton Candle is an excellent candle for you!
                     price: 9.99
                 error: null
-        "403":
+        '403':
           description: Forbidden (when authorization header is missing)
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CartResponse"
+                $ref: '#/components/schemas/CartResponse'
               example:
                 data: null
                 error:
                   message: You must be authorized user
-        "401":
+        '401':
           description: Unauthorized (when no user matching authorization header is found)
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CartResponse"
+                $ref: '#/components/schemas/CartResponse'
               example:
                 data: null
                 error:
                   message: User is not authorized
-        "500":
+        '500':
           description: Internal server error
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CartResponse"
+                $ref: '#/components/schemas/CartResponse'
               example:
                 data: null
                 error:
-                  message: "Internal Server error"
+                  message: 'Internal Server error'
   /api/products/{productId}:
     get:
       tags:
@@ -384,7 +384,7 @@ paths:
           schema:
             type: string
             format: uuid
-          example: "7bafd526-4155-4d78-9895-75cc92ad0c36"
+          example: '7bafd526-4155-4d78-9895-75cc92ad0c36'
         - in: header
           name: x-user-id
           schema:
@@ -392,14 +392,14 @@ paths:
             format: uuid
           required: true
           description: User id (uuid)
-          example: "1ec6b2b6-38f6-493f-ac50-405c71e883ac"
+          example: '1ec6b2b6-38f6-493f-ac50-405c71e883ac'
       responses:
-        "200":
+        '200':
           description: Successful operation
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/ProductResponse"
+                $ref: '#/components/schemas/ProductResponse'
               example:
                 data:
                   id: 5c293ad0-19d0-41ee-baa3-4c648f9f7697
@@ -407,46 +407,46 @@ paths:
                   description: It allows you to pop wine bottles open with the simple push of a button.
                   price: 19.99
                 error: null
-        "403":
+        '403':
           description: Forbidden (when authorization header is missing)
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CartResponse"
+                $ref: '#/components/schemas/CartResponse'
               example:
                 data: null
                 error:
                   message: You must be authorized user
-        "401":
+        '401':
           description: Unauthorized (when no user matching authorization header is found)
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CartResponse"
+                $ref: '#/components/schemas/CartResponse'
               example:
                 data: null
                 error:
                   message: User is not authorized
-        "404":
+        '404':
           description: Not found
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CartResponse"
+                $ref: '#/components/schemas/CartResponse'
               example:
                 data: null
                 error:
                   message: No product with such id
-        "500":
+        '500':
           description: Internal server error
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CartResponse"
+                $ref: '#/components/schemas/CartResponse'
               example:
                 data: null
                 error:
-                  message: "Internal Server error"
+                  message: 'Internal Server error'
   /api/auth/register:
     post:
       tags:
@@ -456,14 +456,14 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/CreateUserRequestBody"
+              $ref: '#/components/schemas/CreateUserRequestBody'
       responses:
-        "200":
+        '200':
           description: Returns new user
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/CreateUserResponse"
+                $ref: '#/components/schemas/CreateUserResponse'
               example:
                 data:
                   id: 1ec6b2b6-38f6-493f-ac50-405c71e883ac
@@ -471,7 +471,7 @@ paths:
                   password: 1234kdksla020-1444
                   role: admin
                 error: null
-        "400":
+        '400':
           description: Bad request
           content:
             application/json:
@@ -479,14 +479,14 @@ paths:
                 data: null
                 error:
                   message: Email is not valid
-        "500":
+        '500':
           description: Internal server error
           content:
             application/json:
               example:
                 data: null
                 error:
-                  message: "Internal Server error"
+                  message: 'Internal Server error'
   /api/auth/login:
     post:
       tags:
@@ -496,19 +496,19 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/UserCredentials"
+              $ref: '#/components/schemas/UserCredentials'
       responses:
-        "200":
+        '200':
           description: Returns new user
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/LoginUserResponse"
+                $ref: '#/components/schemas/LoginUserResponse'
               example:
                 data:
                   token: VugRyl8SX88-LOZhvJxupjfWX=rATjop1kFw/NcshAQ4QdX0moMh9w9pVtL4rowLVoVpjpYBSKBUJsfqjnjnr-ImD/XAWJUdXIFfy3!7ViC/pxSP5zNefrgMAt2=?3=iv7Gga=zjphHqog6Jdy?AliWwYROxe4AUzQAxM!Nc=Hxax-0hJRJ!ijgE-=6RFis!cuHXxpJBA=EpoTYmla247q6rrm1RA!WLq3rJOX1itwD-LGb8hdGVXwGFgxy9QNJ/
                 error: null
-        "404":
+        '404':
           description: Bad request
           content:
             application/json:
@@ -516,14 +516,14 @@ paths:
                 data: null
                 error:
                   message: No user with such email or password
-        "500":
+        '500':
           description: Internal server error
           content:
             application/json:
               example:
                 data: null
                 error:
-                  message: "Internal Server error"
+                  message: 'Internal Server error'
 components:
   schemas:
     Cart:
@@ -537,12 +537,12 @@ components:
           type: array
           description: Items added to cart
           items:
-            $ref: "#/components/schemas/CartItem"
+            $ref: '#/components/schemas/CartItem'
     CartItem:
       type: object
       properties:
         product:
-          $ref: "#/components/schemas/Product"
+          $ref: '#/components/schemas/Product'
         count:
           type: number
           description: Total count of specific products
@@ -578,7 +578,7 @@ components:
         items:
           type: array
           items:
-            $ref: "#/components/schemas/CartItem"
+            $ref: '#/components/schemas/CartItem'
         payment:
           type: object
           properties:
@@ -608,11 +608,11 @@ components:
           type: object
           properties:
             cart:
-              $ref: "#/components/schemas/Cart"
+              $ref: '#/components/schemas/Cart'
             total:
               type: number
         error:
-          $ref: "#/components/schemas/ErrorResponse"
+          $ref: '#/components/schemas/ErrorResponse'
     CheckoutResponse:
       type: object
       properties:
@@ -620,31 +620,31 @@ components:
           type: object
           properties:
             order:
-              $ref: "#/components/schemas/Order"
+              $ref: '#/components/schemas/Order'
         error:
-          $ref: "#/components/schemas/ErrorResponse"
+          $ref: '#/components/schemas/ErrorResponse'
     ProductResponse:
       type: object
       properties:
         data:
-          $ref: "#/components/schemas/Product"
+          $ref: '#/components/schemas/Product'
         error:
-          $ref: "#/components/schemas/ErrorResponse"
+          $ref: '#/components/schemas/ErrorResponse'
     ProductsResponse:
       type: object
       properties:
         data:
           type: array
           items:
-            $ref: "#/components/schemas/Product"
+            $ref: '#/components/schemas/Product'
         error:
-          $ref: "#/components/schemas/ErrorResponse"
+          $ref: '#/components/schemas/ErrorResponse'
     UpdateCartRequestBody:
       type: object
       properties:
         productId:
           type: string
-          example: "7bafd526-4155-4d78-9895-75cc92ad0c36"
+          example: '7bafd526-4155-4d78-9895-75cc92ad0c36'
         count:
           type: number
           example: 5
@@ -653,33 +653,33 @@ components:
       properties:
         email:
           type: string
-          example: "ann.jones@example.com"
+          example: 'ann.jones@example.com'
         password:
           type: string
-          example: "DDQldls?kdpw0fk"
+          example: 'DDQldls?kdpw0fk'
     CreateUserRequestBody:
       allOf:
-        - $ref: "#/components/schemas/UserCredentials"
+        - $ref: '#/components/schemas/UserCredentials'
         - type: object
           properties:
             role:
               type: string
               enum: [admin, user]
-              example: "admin"
+              example: 'admin'
     CreateUserResponse:
       allOf:
-        - $ref: "#/components/schemas/CreateUserRequestBody"
+        - $ref: '#/components/schemas/CreateUserRequestBody'
         - type: object
           properties:
             id:
               type: string
-              example: "fdbbb574-266b-4b2e-ad2d-790bcf4765c2"
+              example: 'fdbbb574-266b-4b2e-ad2d-790bcf4765c2'
     LoginUserResponse:
       type: object
       properties:
         token:
           type: string
-          example: "VugRyl8SX88-LOZhvJxupjfWX=rATjop1kFw/NcshAQ4QdX0moMh9w9pVtL4rowLVoVpjpYBSKBUJsfqjnjnr-ImD/XAWJUdXIFfy3!7ViC/pxSP5zNefrgMAt2=?3=iv7Gga=zjphHqog6Jdy?AliWwYROxe4AUzQAxM!Nc=Hxax-0hJRJ!ijgE-=6RFis!cuHXxpJBA=EpoTYmla247q6rrm1RA!WLq3rJOX1itwD-LGb8hdGVXwGFgxy9QNJ/"
+          example: 'VugRyl8SX88-LOZhvJxupjfWX=rATjop1kFw/NcshAQ4QdX0moMh9w9pVtL4rowLVoVpjpYBSKBUJsfqjnjnr-ImD/XAWJUdXIFfy3!7ViC/pxSP5zNefrgMAt2=?3=iv7Gga=zjphHqog6Jdy?AliWwYROxe4AUzQAxM!Nc=Hxax-0hJRJ!ijgE-=6RFis!cuHXxpJBA=EpoTYmla247q6rrm1RA!WLq3rJOX1itwD-LGb8hdGVXwGFgxy9QNJ/'
     EmptySuccessResponse:
       type: object
       properties:
@@ -689,7 +689,7 @@ components:
             success:
               type: boolean
         error:
-          $ref: "#/components/schemas/ErrorResponse"
+          $ref: '#/components/schemas/ErrorResponse'
     ErrorResponse:
       type: object
       nullable: true

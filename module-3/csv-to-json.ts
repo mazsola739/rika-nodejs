@@ -1,24 +1,20 @@
 /**
  * Module 3 – streams: reads books.csv and writes books.txt, one JSON object per line,
- * without the Amount column. Nothing is loaded into memory as a whole.
- * Run: bun run module-3:csv
+ * without the Amount column. csvtojson is a Transform stream: nothing is loaded into memory
+ * as a whole. Run: npm run module-3:csv
  */
+import csv from 'csvtojson'
 import { createReadStream, createWriteStream } from 'node:fs'
+import { join } from 'node:path'
 import { pipeline } from 'node:stream/promises'
-import { fileURLToPath } from 'node:url'
-import { CsvToJsonLines } from './csv-stream.ts'
+import { csvOptions } from './csv'
 
-const input = fileURLToPath(new URL('./books.csv', import.meta.url))
-const output = fileURLToPath(new URL('./books.txt', import.meta.url))
+const input = join(__dirname, 'books.csv')
+const output = join(__dirname, 'books.txt')
 
-try {
-  await pipeline(
-    createReadStream(input),
-    new CsvToJsonLines({ omit: ['Amount'] }),
-    createWriteStream(output),
-  )
-  console.log(`CSV converted to JSON lines: ${output}`)
-} catch (error) {
-  console.error(`Could not convert the CSV: ${(error as Error).message}`)
-  process.exitCode = 1
-}
+pipeline(createReadStream(input), csv(csvOptions({ omit: ['Amount'] })), createWriteStream(output))
+	.then(() => console.log(`CSV converted to JSON lines: ${output}`))
+	.catch((error: Error) => {
+		console.error(`Could not convert the CSV: ${error.message}`)
+		process.exitCode = 1
+	})

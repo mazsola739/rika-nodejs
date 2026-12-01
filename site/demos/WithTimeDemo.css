@@ -1,0 +1,7 @@
+.with-time-demo__terminal {
+	margin-top: 0.75rem;
+}
+.with-time-demo__screen {
+	min-height: 7rem;
+	white-space: pre-wrap;
+}

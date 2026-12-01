@@ -1,0 +1,12 @@
+# PostgreSQL for module 7, the same database as in 2023: npm run module-7:db
+services:
+  postgres-db:
+    image: postgres:17
+    container_name: node-gmp-db
+    environment:
+      POSTGRES_USER: node_gmp
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: node_gmp
+    restart: unless-stopped
+    ports:
+      - '5432:5432'

@@ -1,5 +1,5 @@
-/** Module 3 – the EventEmitter in action. Run: bun run module-3:events */
-import { EventEmitter } from './event-emitter.ts'
+/** Module 3 – the EventEmitter in action. Run: npm run module-3:events */
+import { EventEmitter } from './event-emitter'
 
 const emitter = new EventEmitter<{ eventOne: []; eventOnce: [] }>()
 

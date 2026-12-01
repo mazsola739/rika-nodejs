@@ -1,29 +1,28 @@
 {
-  // One project for everything: the modules run on Bun / Node, and the page imports the same files.
-  "compilerOptions": {
-    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.tsbuildinfo",
-    "target": "es2023",
-    "lib": ["ES2023", "DOM", "DOM.Iterable"],
-    "types": ["bun", "vite/client"],
-    "skipLibCheck": true,
+	// The modules: CommonJS for ts-node and Jest, decorators for the MikroORM entities of module 7.
+	"compilerOptions": {
+		"target": "es2022",
+		"lib": ["ES2023"],
+		"module": "commonjs",
+		"moduleResolution": "node10",
+		"types": ["node", "jest"],
+		"esModuleInterop": true,
+		"resolveJsonModule": true,
+		"experimentalDecorators": true,
+		"emitDecoratorMetadata": true,
+		"skipLibCheck": true,
+		"noEmit": true,
 
-    /* Bundler mode */
-    "module": "esnext",
-    "moduleResolution": "bundler",
-    "allowImportingTsExtensions": true,
-    "resolveJsonModule": true,
-    "verbatimModuleSyntax": true,
-    "moduleDetection": "force",
-    "noEmit": true,
-    "jsx": "react-jsx",
-
-    /* Linting */
-    "strict": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "erasableSyntaxOnly": true,
-    "noFallthroughCasesInSwitch": true,
-    "noUncheckedIndexedAccess": true
-  },
-  "include": ["module-*", "shared", "site", "vite.config.ts"]
+		/* Linting */
+		"strict": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"noFallthroughCasesInSwitch": true,
+		"noUncheckedIndexedAccess": true
+	},
+	"ts-node": {
+		// Type checking is the job of `npm run typecheck`; ts-node only runs the code.
+		"transpileOnly": true
+	},
+	"include": ["module-*", "shared"]
 }

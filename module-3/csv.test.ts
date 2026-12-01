@@ -1,71 +1,61 @@
-import { describe, expect, it } from 'bun:test'
-import { createReadStream } from 'node:fs'
+import csv from 'csvtojson'
+import { createReadStream, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { Readable } from 'node:stream'
 import { text } from 'node:stream/consumers'
-import { fileURLToPath } from 'node:url'
-import { csvToJsonLines, parseCsvLine, toValue } from './csv.ts'
-import { CsvToJsonLines } from './csv-stream.ts'
+import { csvHeaders, csvOptions, csvToJsonLines } from './csv'
 
-const BOOKS = fileURLToPath(new URL('./books.csv', import.meta.url))
+const BOOKS = join(__dirname, 'books.csv')
 
-describe('parseCsvLine', () => {
-  it('splits plain fields', () => {
-    expect(parseCsvLine('a,b , c')).toEqual(['a', 'b', 'c'])
-  })
-
-  it('keeps commas and quotes inside quoted fields', () => {
-    expect(parseCsvLine('"Influence: The Psychology, of Persuasion","He said ""hi""",3')).toEqual([
-      'Influence: The Psychology, of Persuasion',
-      'He said "hi"',
-      '3',
-    ])
-  })
-
-  it('handles empty fields and other delimiters', () => {
-    expect(parseCsvLine('a,,c')).toEqual(['a', '', 'c'])
-    expect(parseCsvLine('a;b', ';')).toEqual(['a', 'b'])
-  })
-})
-
-describe('toValue', () => {
-  it('turns numbers into numbers and leaves the rest', () => {
-    expect(toValue('9.48')).toBe(9.48)
-    expect(toValue('-3')).toBe(-3)
-    expect(toValue('007 James')).toBe('007 James')
-    expect(toValue('')).toBe('')
-  })
-})
+/** The JSON objects of a JSON-lines text, whatever line endings it has. */
+const rows = (lines: string) =>
+	lines
+		.split(/\r?\n/)
+		.filter(Boolean)
+		.map((line) => JSON.parse(line) as unknown)
 
 describe('csvToJsonLines', () => {
-  it('writes one JSON object per line, without the omitted column, BOM and CRLF included', () => {
-    const csv = '﻿Book,Author,Amount,Price\r\nThe ONE Thing,Gary Keller,1,11.18\r\n\r\n'
-    expect(csvToJsonLines(csv, { omit: ['Amount'] })).toBe(
-      '{"Book":"The ONE Thing","Author":"Gary Keller","Price":11.18}\n',
-    )
-  })
+	it('writes one JSON object per line, without the omitted column, BOM and CRLF included', async () => {
+		const input = '\uFEFFBook,Author,Amount,Price\r\nThe ONE Thing,Gary Keller,1,11.18\r\n\r\n'
+		expect(await csvToJsonLines(input, { omit: ['Amount'] })).toBe(
+			'{"Book":"The ONE Thing","Author":"Gary Keller","Price":11.18}\n',
+		)
+	})
+
+	it('keeps commas and quotes inside quoted fields', async () => {
+		const input = 'Book,Note\n"Influence: The Psychology, of Persuasion","He said ""hi"""\n'
+		expect(rows(await csvToJsonLines(input))).toEqual([
+			{ Book: 'Influence: The Psychology, of Persuasion', Note: 'He said "hi"' },
+		])
+	})
 })
 
-describe('CsvToJsonLines stream', () => {
-  it('gives the same result as the text version for books.csv', async () => {
-    const streamed = await text(
-      createReadStream(BOOKS, { highWaterMark: 16 }).pipe(new CsvToJsonLines({ omit: ['Amount'] })),
-    )
-    const whole = csvToJsonLines(await Bun.file(BOOKS).text(), { omit: ['Amount'] })
+describe('csvHeaders', () => {
+	it('reads the column names of the first line', async () => {
+		expect(await csvHeaders('\uFEFFBook,Author,"Amount, pcs"\nx,y,1\n')).toEqual([
+			'Book',
+			'Author',
+			'Amount, pcs',
+		])
+	})
+})
 
-    expect(streamed).toBe(whole)
-    expect(streamed.trim().split('\n')).toHaveLength(5)
-  })
+describe('the csvtojson stream', () => {
+	it('gives the same rows as the text version for books.csv', async () => {
+		const streamed = await text(
+			createReadStream(BOOKS, { highWaterMark: 16 }).pipe(csv(csvOptions({ omit: ['Amount'] }))),
+		)
+		const whole = await csvToJsonLines(readFileSync(BOOKS, 'utf8'), { omit: ['Amount'] })
 
-  it('copes with a multi-byte character split between two chunks', async () => {
-    const bytes = Buffer.from('Name\nKarácsony\n')
-    const cut = bytes.indexOf(0xa1) // the second byte of "á"
-    const source = Readable.from([bytes.subarray(0, cut), bytes.subarray(cut)])
+		expect(rows(streamed)).toEqual(rows(whole))
+		expect(rows(streamed)).toHaveLength(5)
+	})
 
-    expect(await text(source.pipe(new CsvToJsonLines()))).toBe('{"Name":"Karácsony"}\n')
-  })
+	it('copes with a multi-byte character split between two chunks', async () => {
+		const bytes = Buffer.from('Name\nKarácsony\n')
+		const cut = bytes.indexOf(0xa1) // the second byte of "á"
+		const source = Readable.from([bytes.subarray(0, cut), bytes.subarray(cut)])
 
-  it('writes the last line even without a closing newline', async () => {
-    const source = Readable.from(['a,b\n1,', '2'])
-    expect(await text(source.pipe(new CsvToJsonLines()))).toBe('{"a":1,"b":2}\n')
-  })
+		expect(rows(await text(source.pipe(csv())))).toEqual([{ Name: 'Karácsony' }])
+	})
 })

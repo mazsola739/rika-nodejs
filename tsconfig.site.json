@@ -1,0 +1,23 @@
+{
+	// The project page: plain TypeScript and the DOM, bundled by Vite. It imports the modules
+	// that also run in a browser.
+	"compilerOptions": {
+		"target": "es2022",
+		"lib": ["ES2023", "DOM", "DOM.Iterable"],
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		"types": ["vite/client", "node"],
+		"esModuleInterop": true,
+		"resolveJsonModule": true,
+		"skipLibCheck": true,
+		"noEmit": true,
+
+		/* Linting */
+		"strict": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"noFallthroughCasesInSwitch": true,
+		"noUncheckedIndexedAccess": true
+	},
+	"include": ["site", "vite.config.mts"]
+}

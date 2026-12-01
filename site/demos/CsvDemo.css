@@ -1,0 +1,41 @@
+.csv-demo__label {
+	font-size: 0.75rem;
+	line-height: 1rem;
+	color: var(--muted);
+	font-weight: 500;
+	letter-spacing: 0.025em;
+	text-transform: uppercase;
+}
+.csv-demo__input {
+	width: 100%;
+	margin-top: 0.25rem;
+	resize: vertical;
+}
+.csv-demo__columns {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.25rem 1rem;
+	margin-top: 0.5rem;
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+}
+.csv-demo__leave {
+	color: var(--muted);
+}
+.csv-demo__column {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+}
+.csv-demo__terminal {
+	margin-top: 0.75rem;
+}
+.csv-demo__output {
+	max-height: 14rem;
+}
+
+/* The checkboxes sit in the row of the fieldset, as if the wrapper were not there. */
+.csv-demo__column-list {
+	display: contents;
+}

@@ -1,0 +1,21 @@
+.emitter-demo__buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+.emitter-demo__count {
+	margin-top: 0.75rem;
+	color: var(--muted);
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+}
+.emitter-demo__count strong {
+	color: var(--ink);
+	font-family: var(--font-mono);
+}
+.emitter-demo__terminal {
+	margin-top: 0.5rem;
+}
+.emitter-demo__screen {
+	height: 11rem;
+}

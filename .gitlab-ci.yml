@@ -1,0 +1,68 @@
+# GitLab CI: lint → test → build on merge requests and on the default branch, and on the default
+# branch the project page goes to GitLab Pages: https://mazsola739.gitlab.io/rika-nodejs/
+# The page uses a relative base and hash routing, so it works from that sub-path as it is.
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+default:
+  image: node:24
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - .npm/
+  before_script:
+    - npm ci --cache .npm --prefer-offline
+
+stages:
+  - lint
+  - test
+  - build
+  - deploy
+
+lint:
+  stage: lint
+  script:
+    - npm run lint
+    - npm run typecheck
+
+test:
+  stage: test
+  # The PostgreSQL of module 7: the checkout tests run on it too, like in docker-compose.yml.
+  services:
+    - name: postgres:17
+      alias: postgres
+  variables:
+    POSTGRES_USER: node_gmp
+    POSTGRES_PASSWORD: password123
+    POSTGRES_DB: node_gmp
+    DATABASE_URL: postgres://node_gmp:password123@postgres:5432/node_gmp
+  script:
+    - npm test
+
+build:
+  stage: build
+  script:
+    - npx vite build
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+
+pages:
+  stage: deploy
+  needs: [build]
+  cache: []
+  before_script: []
+  script:
+    - rm -rf public
+    - cp -r dist public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
